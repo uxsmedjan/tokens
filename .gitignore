@@ -1,0 +1,18 @@
+# Private exports and history
+*.csv
+*.html
+*.jsonl
+*.jsonl.zst
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Local builds
+/build/
+*.app/
+*.zip
+*.bundle
+__pycache__/
+*.py[cod]
+.DS_Store
