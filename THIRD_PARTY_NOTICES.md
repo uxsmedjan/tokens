@@ -10,7 +10,7 @@ project grants no rights to third-party marks.
 
 ## Graphics and system frameworks
 
-The app draws its own stacked-layer icon in `macos/Icon.swift`. The user
+The app draws its own owl mark for both icons in `macos/Icon.swift`. The user
 interface requests standard symbols from macOS at runtime. The repository
 does not include vendor logos, Apple symbol files or a copy of the SF Symbols
 library. The screenshots show the system interface with synthetic usage.

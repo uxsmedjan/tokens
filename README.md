@@ -33,7 +33,7 @@ library.
    ```
 
 3. Move `build/Tokenvakt.app` to your Applications folder and open it.
-4. Click the stacked layers in the menu bar. Choose **Open overview** for
+4. Click the owl in the menu bar. Choose **Open overview** for
    the full dashboard.
 
 The build script signs the app ad hoc for your Mac. This repository distributes

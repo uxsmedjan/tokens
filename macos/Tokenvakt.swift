@@ -300,7 +300,7 @@ final class Tokenvakt: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let button = status.button
-        let image = NSImage(systemSymbolName: "square.3.layers.3d", accessibilityDescription: "Tokenvakt")
+        let image = NSImage(named: "OwlTemplate")
         image?.isTemplate = true
         button?.image = image
         button?.imagePosition = .imageLeading

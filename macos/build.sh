@@ -12,7 +12,7 @@ xcrun swiftc -parse-as-library -O -module-cache-path "$cache" \
     -target "$(uname -m)-apple-macosx14.0" \
     macos/Collector.swift macos/Dashboard.swift macos/Breakdown.swift "macos/$name.swift" \
     -o "$app/Contents/MacOS/$name"
-xcrun swift -module-cache-path "$cache" macos/Icon.swift "$icons"
+xcrun swift -module-cache-path "$cache" macos/Icon.swift "$icons" "$app/Contents/Resources"
 iconutil -c icns "$icons" -o "$app/Contents/Resources/$name.icns"
 cp macos/Info.plist "$app/Contents/"
 cp macos/collect.py "$app/Contents/Resources/"
