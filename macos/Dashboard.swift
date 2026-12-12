@@ -136,21 +136,6 @@ private struct ActivityChart: View {
     }
 }
 
-private struct ToolIcon: View {
-    let tool: Int
-    var selected = false
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        let symbols = ["sun.max", "terminal", "square.inset.filled", "triangle"]
-        Image(systemName: symbols[tool])
-            .font(.system(size: 14, weight: .medium))
-            .frame(width: 18, height: 18)
-            .foregroundStyle(scheme == .dark || selected ? Color.white : .primary)
-            .accessibilityHidden(true)
-    }
-}
-
 private struct Overview: View {
     @ObservedObject var store: Store
     @ObservedObject var selection: Selection
@@ -167,14 +152,10 @@ private struct Overview: View {
             let query = Query(snapshot, store: store, selection: selection)
             NavigationSplitView {
                 List(selection: Binding<Int?>(get: { selection.tool }, set: { if let id = $0 { selection.select(id) } })) {
-                    Label(localized("Overview"), systemImage: "chart.bar.xaxis").tag(-1)
+                    Text(localized("Overview")).tag(-1)
                     Section(localized("Tools")) {
                         ForEach(snapshot.tools.indices, id: \.self) { i in
-                            Label {
-                                Text(snapshot.tools[i])
-                            } icon: {
-                                ToolIcon(tool: i, selected: selection.tool == i)
-                            }.tag(i)
+                            Text(snapshot.tools[i]).tag(i)
                         }
                     }
                 }
@@ -182,7 +163,7 @@ private struct Overview: View {
                 .navigationSplitViewColumnWidth(min: 155, ideal: 186, max: 250)
                 .safeAreaInset(edge: .bottom) {
                     VStack(alignment: .leading, spacing: 5) {
-                        Label("Tokenvakt", systemImage: "square.3.layers.3d").fontWeight(.medium)
+                        Text("Tokenvakt").fontWeight(.medium)
                         Text(store.reading ? localized("Refreshing…") : localized("Updated %@", snapshot.time))
                             .font(.caption).foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(18)
@@ -325,25 +306,24 @@ private struct Overview: View {
                     Text(localized("Models")).tag(true)
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
             }.frame(height: 30).padding(.bottom, 10)
-            HStack {
+            HStack(spacing: 7) {
+                Text("#").frame(width: 14)
                 Text(selection.models ? localized("Model") : localized("Tools"))
-                Spacer()
+                Spacer(minLength: 0)
                 Button(selection.money ? localized("Tokens") : localized("Tokens ↓")) { selection.money = false }
                     .frame(width: 86, alignment: .trailing)
                 Button(selection.money ? localized("Cost ↓") : localized("Cost")) { selection.money = true }
                     .frame(width: 86, alignment: .trailing)
-            }.font(.caption).foregroundStyle(.secondary).buttonStyle(.plain).padding(.trailing, 17).frame(height: 27)
+            }.font(.caption).foregroundStyle(.secondary).buttonStyle(.plain).frame(height: 27)
             ForEach(Array(groups.enumerated()), id: \.element.id) { index, g in
                 Divider()
                 Button { detail = g } label: {
                     HStack(spacing: 7) {
                         Text(String(index+1)).font(.caption).foregroundStyle(.secondary).frame(width: 14)
-                        ToolIcon(tool: g.tool)
                         Text(g.name).fontWeight(.medium).lineLimit(1).minimumScaleFactor(0.8)
                         Spacer(minLength: 0)
                         Text(short(g.totals.count)).frame(width: 86, alignment: .trailing)
                         Text(g.totals.displayCost).frame(width: 86, alignment: .trailing)
-                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
                     }.monospacedDigit().frame(height: 43).contentShape(Rectangle())
                 }.buttonStyle(.plain).help(localized("Show details for %@", g.name))
             }
