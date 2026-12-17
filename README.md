@@ -1,10 +1,10 @@
-# Tokenvakt
+# Tokens
 
-[![Tests and macOS build](https://github.com/uxsmedjan/tokenvakt/actions/workflows/test.yml/badge.svg)](https://github.com/uxsmedjan/tokenvakt/actions/workflows/test.yml)
+[![Tests and macOS build](https://github.com/uxsmedjan/tokens/actions/workflows/test.yml/badge.svg)](https://github.com/uxsmedjan/tokens/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-MIT-328468)](LICENSE)
 
 See how many tokens **Claude Code, Codex, OpenCode and Antigravity** use on
-your Mac. Tokenvakt reads local history and estimates API costs in Swedish
+your Mac. Tokens reads local history and estimates API costs in Swedish
 kronor. It works offline without an account or API keys.
 
 ![English overview with daily usage, tool rankings and token types, using synthetic data](docs/overview.png)
@@ -27,12 +27,12 @@ library.
 2. Clone and build the app.
 
    ```sh
-   git clone https://github.com/uxsmedjan/tokenvakt.git
-   cd tokenvakt
+   git clone https://github.com/uxsmedjan/tokens.git
+   cd tokens
    ./macos/build.sh
    ```
 
-3. Move `build/Tokenvakt.app` to your Applications folder and open it.
+3. Move `build/Tokens.app` to your Applications folder and open it.
 4. Click the owl in the menu bar. Choose **Open overview** for
    the full dashboard.
 
@@ -52,8 +52,8 @@ app, run `git pull --ff-only` and `./macos/build.sh`, then replace your copy.
 - Use the gear menu to change the bar color, refresh interval, menu bar
   count or login preference.
 
-Tokenvakt refreshes at launch, after wake and every five minutes by default.
-Closing the dashboard keeps it running. Use **Quit Tokenvakt** in the gear
+Tokens refreshes at launch, after wake and every five minutes by default.
+Closing the dashboard keeps it running. Use **Quit Tokens** in the gear
 menu to stop it. macOS selects English or Swedish based on your language
 preferences. The app follows light and dark appearance.
 
@@ -61,7 +61,7 @@ preferences. The app follows light and dark appearance.
 
 ## What stays on your Mac
 
-Tokenvakt reads files under your home directory. It groups local profiles
+Tokens reads files under your home directory. It groups local profiles
 by tool. It cannot see cloud-only usage or calls made on other machines.
 
 | Tool | Local history |
@@ -110,6 +110,6 @@ data out of issues and pull requests.
 
 [MIT](LICENSE) © 2026 uxsmedjan.
 
-Tokenvakt is an independent open-source project. OpenAI, Anthropic, Google
+Tokens is an independent open-source project. OpenAI, Anthropic, Google
 and the OpenCode project do not sponsor or endorse it. All third-party
 trademarks belong to their respective owners.

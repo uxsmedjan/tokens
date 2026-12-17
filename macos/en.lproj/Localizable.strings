@@ -3,7 +3,7 @@
 "%@, %@ tokens, show in overview" = "%@, %@ tokens, show in overview";
 "30 days" = "30 days";
 "7 days" = "7 days";
-"API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokenvakt." = "API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokenvakt.";
+"API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokens." = "API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokens.";
 "All" = "All";
 "Appearance" = "Appearance";
 "Appearance, pricing and data sources" = "Appearance, pricing and data sources";
@@ -17,7 +17,7 @@
 "Cache share" = "Cache share";
 "Cache writes" = "Cache writes";
 "Cancel" = "Cancel";
-"Check Tokenvakt in Login Items in System Settings." = "Check Tokenvakt in Login Items in System Settings.";
+"Check Tokens in Login Items in System Settings." = "Check Tokens in Login Items in System Settings.";
 "Choose a different tool or date range." = "Choose a different tool or date range.";
 "Choose date range" = "Choose date range";
 "Choose dates" = "Choose dates";
@@ -57,7 +57,7 @@
 "Models" = "Models";
 "New input, excluding separate cache reads and writes." = "New input, excluding separate cache reads and writes.";
 "No activity" = "No activity";
-"No local history yet. Tokenvakt will check again automatically." = "No local history yet. Tokenvakt will check again automatically.";
+"No local history yet. Tokens will check again automatically." = "No local history yet. Tokens will check again automatically.";
 "No new history. Showing the last successful snapshot." = "No new history. Showing the last successful snapshot.";
 "No price for %@ tokens." = "No price for %@ tokens.";
 "Open at login" = "Open at login";
@@ -71,7 +71,7 @@
 "Price unavailable" = "Price unavailable";
 "Pricing sources" = "Pricing sources";
 "Purple" = "Purple";
-"Quit Tokenvakt" = "Quit Tokenvakt";
+"Quit Tokens" = "Quit Tokens";
 "Ranking" = "Ranking";
 "Reading history" = "Reading history";
 "Reading local history…" = "Reading local history…";
@@ -103,7 +103,7 @@
 "Token types" = "Token types";
 "Tokens" = "Tokens";
 "Tokens ↓" = "Tokens ↓";
-"Tokenvakt · %@ tokens today" = "Tokenvakt · %@ tokens today";
+"Tokens · %@ tokens today" = "Tokens · %@ tokens today";
 "Tool" = "Tool";
 "Tools" = "Tools";
 "Total" = "Total";

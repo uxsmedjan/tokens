@@ -151,7 +151,7 @@ final class Store: ObservableObject {
         } catch {
             let alert = NSAlert()
             alert.messageText = localized("Could not change the login setting.")
-            alert.informativeText = localized("Check Tokenvakt in Login Items in System Settings.")
+            alert.informativeText = localized("Check Tokens in Login Items in System Settings.")
             alert.runModal()
         }
         login = service.status
@@ -178,7 +178,7 @@ struct Summary: View {
             } else if store.reading {
                 Text(localized("Reading local history…")).foregroundStyle(.secondary).card()
             } else if store.error == nil {
-                Text(localized("No local history yet. Tokenvakt will check again automatically."))
+                Text(localized("No local history yet. Tokens will check again automatically."))
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true).card()
             }
             if let error = store.error {
@@ -284,7 +284,7 @@ struct Summary: View {
                     get: { store.login == .enabled }, set: { _ in store.toggleLogin() }))
             }
             Divider()
-            Button(localized("Quit Tokenvakt")) { NSApp.terminate(nil) }.keyboardShortcut("q")
+            Button(localized("Quit Tokens")) { NSApp.terminate(nil) }.keyboardShortcut("q")
         } label: {
             Label(localized("Settings"), systemImage: "gearshape")
         }.menuStyle(.button).menuIndicator(.hidden).fixedSize()
@@ -314,7 +314,7 @@ extension View {
 }
 
 @main
-struct Tokenvakt: App {
+struct Tokens: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
 
     init() { signal(SIGPIPE, SIG_IGN) }
@@ -344,7 +344,7 @@ private struct MenuBarLabel: View {
             if store.showCount { Text(count) }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(localized("Tokenvakt · %@ tokens today", count) + (store.error.map { " · " + $0 } ?? ""))
+        .accessibilityLabel(localized("Tokens · %@ tokens today", count) + (store.error.map { " · " + $0 } ?? ""))
     }
 }
 

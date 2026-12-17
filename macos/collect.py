@@ -1,4 +1,4 @@
-"""Collect local usage for the Tokenvakt macOS app. Requires Python 3.14+ for Zstandard."""
+"""Collect local usage for the Tokens macOS app. Requires Python 3.14+ for Zstandard."""
 
 from collections import Counter, defaultdict
 from contextlib import closing

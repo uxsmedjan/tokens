@@ -28,7 +28,7 @@ final class Dashboard {
         let view = Overview(store: store, selection: selection)
         let controller = NSHostingController(rootView: view)
         window = NSWindow(contentViewController: controller)
-        window.title = "Tokenvakt"
+        window.title = "Tokens"
         window.toolbarStyle = .unified
         window.styleMask.insert(.fullSizeContentView)
         window.isReleasedWhenClosed = false
@@ -36,7 +36,7 @@ final class Dashboard {
         let frame = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1320, height: 940)
         window.setContentSize(NSSize(width: min(1190, frame.width - 64), height: min(820, frame.height - 70)))
         window.center()
-        window.setFrameAutosaveName("TokenvaktNativeOverview")
+        window.setFrameAutosaveName("TokensNativeOverview")
     }
 
     func show(tool: Int?, days: Int) {
@@ -163,7 +163,7 @@ private struct Overview: View {
                 .navigationSplitViewColumnWidth(min: 155, ideal: 186, max: 250)
                 .safeAreaInset(edge: .bottom) {
                     VStack(alignment: .leading, spacing: 5) {
-                        Text("Tokenvakt").fontWeight(.medium)
+                        Text("Tokens").fontWeight(.medium)
                         Text(store.reading ? localized("Refreshing…") : localized("Updated %@", snapshot.time))
                             .font(.caption).foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(18)

@@ -3,7 +3,7 @@
 "%@, %@ tokens, show in overview" = "%@, %@ token, visa i översikten";
 "30 days" = "30 dagar";
 "7 days" = "7 dagar";
-"API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokenvakt." = "API-priser från 12 december 2026 och ECB-kurs från 11 december 2026. Abonnemang, moms och separata verktygsavgifter ingår inte. Prisinställningarna gäller tills du avslutar Tokenvakt.";
+"API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokens." = "API-priser från 12 december 2026 och ECB-kurs från 11 december 2026. Abonnemang, moms och separata verktygsavgifter ingår inte. Prisinställningarna gäller tills du avslutar Tokens.";
 "All" = "Allt";
 "Appearance" = "Utseende";
 "Appearance, pricing and data sources" = "Inställningar för utseende, priser och datakällor";
@@ -17,7 +17,7 @@
 "Cache share" = "Cacheandel";
 "Cache writes" = "Cacheskrivning";
 "Cancel" = "Avbryt";
-"Check Tokenvakt in Login Items in System Settings." = "Kontrollera Tokenvakt under Inloggningsobjekt i Systeminställningar.";
+"Check Tokens in Login Items in System Settings." = "Kontrollera Tokens under Inloggningsobjekt i Systeminställningar.";
 "Choose a different tool or date range." = "Välj ett annat verktyg eller en annan period.";
 "Choose date range" = "Välj period";
 "Choose dates" = "Välj datum";
@@ -57,7 +57,7 @@
 "Models" = "Modeller";
 "New input, excluding separate cache reads and writes." = "Ny indata, utöver separata cacheläsningar och cacheskrivningar.";
 "No activity" = "Ingen användning";
-"No local history yet. Tokenvakt will check again automatically." = "Ingen lokal historik ännu. Tokenvakt söker igen automatiskt.";
+"No local history yet. Tokens will check again automatically." = "Ingen lokal historik ännu. Tokens söker igen automatiskt.";
 "No new history. Showing the last successful snapshot." = "Ingen ny historik. Visar senaste lyckade läsning.";
 "No price for %@ tokens." = "Pris saknas för %@ token.";
 "Open at login" = "Starta vid inloggning";
@@ -71,7 +71,7 @@
 "Price unavailable" = "Pris saknas";
 "Pricing sources" = "Priskällor";
 "Purple" = "Lila";
-"Quit Tokenvakt" = "Avsluta Tokenvakt";
+"Quit Tokens" = "Avsluta Tokens";
 "Ranking" = "Topplista";
 "Reading history" = "Läser historik";
 "Reading local history…" = "Läser lokal historik …";
@@ -103,7 +103,7 @@
 "Token types" = "Tokentyper";
 "Tokens" = "Token";
 "Tokens ↓" = "Token ↓";
-"Tokenvakt · %@ tokens today" = "Tokenvakt · %@ token i dag";
+"Tokens · %@ tokens today" = "Tokens · %@ token i dag";
 "Tool" = "Verktyg";
 "Tools" = "Verktyg";
 "Total" = "Totalt";

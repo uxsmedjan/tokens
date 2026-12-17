@@ -138,7 +138,7 @@ struct Query {
     @MainActor func export() {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.commaSeparatedText]
-        panel.nameFieldStringValue = "Tokenvakt_\(from)_\(to).csv"
+        panel.nameFieldStringValue = "Tokens_\(from)_\(to).csv"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { try csv.write(to: url, atomically: true, encoding: .utf8) }
         catch { NSAlert(error: error).runModal() }
@@ -188,7 +188,7 @@ struct PriceSheet: View {
                     Toggle(localized("Assume one hour for unknown cache durations"), isOn: $hour)
                     Text(localized("Claude cache writes default to five minutes when duration is unknown. This affects %@ tokens in the selection.", short(query.rows.reduce(0) { $0 + $1.unspecified })))
                         .foregroundStyle(.secondary)
-                    Text(localized("API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokenvakt."))
+                    Text(localized("API prices as of 12 December 2026. The ECB rate is from 11 December 2026. Estimates exclude subscriptions, VAT and separate tool fees. Price settings reset when you quit Tokens."))
                         .foregroundStyle(.secondary)
                 }
                 Section(localized("Local history")) {
