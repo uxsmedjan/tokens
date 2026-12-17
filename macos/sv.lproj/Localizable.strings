@@ -23,9 +23,7 @@
 "Choose dates" = "Välj datum";
 "Claude cache writes default to five minutes when duration is unknown. This affects %@ tokens in the selection." = "Claude använder fem minuter som standard när cachetiden saknas. Det gäller %@ token i urvalet.";
 "Close" = "Stäng";
-"Close window" = "Stäng fönster";
 "Codex Auto Review, local models and recognized free models have no API fee. When OpenCode reports only a cost, the app lists it as unallocated." = "Codex Auto Review, lokala modeller och gratismodeller har ingen API-avgift. När OpenCode bara anger en kostnad visar jag den utan typfördelning.";
-"Copy" = "Kopiera";
 "Cost" = "Kostnad";
 "Cost estimates" = "Kostnadsberäkning";
 "Cost ↓" = "Kostnad ↓";
@@ -33,16 +31,13 @@
 "Could not read history. Check Python 3.14+ and file access." = "Kunde inte läsa historiken. Kontrollera Python 3.14+ och filåtkomst.";
 "Custom" = "Egen";
 "Custom range" = "Egen period";
-"Cut" = "Klipp ut";
 "Date" = "Datum";
-"Edit" = "Redigera";
 "Estimate based on API prices in USD." = "Beräknat från API-priser i USD.";
 "Estimated API cost" = "Beräknad API-kostnad";
 "Every %d minutes" = "Var %d:e minut";
 "Every minute" = "Varje minut";
 "Export CSV" = "Exportera CSV";
 "Export the selection as CSV" = "Exportera urval som CSV";
-"File" = "Arkiv";
 "Filter by %@" = "Filtrera på %@";
 "For some requests OpenCode reports only the total cost." = "OpenCode anger bara en total kostnad för vissa anrop.";
 "Free" = "Avgiftsfri";
@@ -70,7 +65,6 @@
 "Other usage" = "Övrig användning";
 "Output" = "Utdata";
 "Overview" = "Översikt";
-"Paste" = "Klistra in";
 "Period" = "Period";
 "Pink" = "Rosa";
 "Price source" = "Prisunderlag";
@@ -92,13 +86,11 @@
 "Reset" = "Återställ";
 "Responses and tool calls, excluding reasoning when the log reports it separately." = "Svar och verktygsanrop. Jag drar av resonemang när loggen redovisar det separat.";
 "SEK" = "Kronor";
-"Select all" = "Markera allt";
 "Settings" = "Inställningar";
 "Show" = "Visa";
 "Show %@ by tool" = "Visa %@ per verktyg";
 "Show %@ in the overview" = "Visa %@ i översikten";
 "Show details for %@" = "Visa detaljer för %@";
-"Show summary" = "Visa snabbvy";
 "Show today's count in the menu bar" = "Visa dagens antal i menyraden";
 "Some records could not be read." = "Vissa poster gick inte att läsa.";
 "System accent" = "Systemets accentfärg";
@@ -108,7 +100,6 @@
 "The token count includes these records. The cost estimate only includes usage with a known price." = "Dessa token ingår i antalet. Kostnaden omfattar bara den användning som har ett känt pris.";
 "To" = "Till";
 "Today" = "I dag";
-"Token count" = "Antal token";
 "Token types" = "Tokentyper";
 "Tokens" = "Token";
 "Tokens ↓" = "Token ↓";
@@ -122,3 +113,4 @@
 "Unpriced usage" = "Utan pris i urvalet";
 "Updated %@" = "Uppdaterad %@";
 "estimated API cost" = "i API-kostnad";
+"Token usage" = "Tokenanvändning";

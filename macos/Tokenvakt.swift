@@ -99,12 +99,10 @@ final class Store: ObservableObject {
     @Published var showCount = UserDefaults.standard.bool(forKey: "showCount") {
         didSet {
             UserDefaults.standard.set(showCount, forKey: "showCount")
-            updateIcon?()
         }
     }
     private let collector = Collector()
     private var timer: Timer?
-    var updateIcon: (() -> Void)?
     var openOverview: ((Int?) -> Void)?
 
     init() {
@@ -125,7 +123,7 @@ final class Store: ObservableObject {
         guard !reading else { return }
         reading = true
         Task {
-            defer { reading = false; updateIcon?() }
+            defer { reading = false }
             do {
                 let next = try await collector.read()
                 if next.rows.isEmpty && snapshot != nil {
@@ -162,56 +160,71 @@ final class Store: ObservableObject {
 
 struct Summary: View {
     @ObservedObject var store: Store
-    @Environment(\.colorScheme) var scheme
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dismiss) private var dismiss
     private var accent: Color { store.barColor.color(scheme) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 15) {
-            HStack(spacing: 8) {
-                Picker(localized("Period"), selection: $store.days) {
-                    Text(localized("Today")).tag(1)
-                    Text("7 d").accessibilityLabel(localized("7 days")).tag(7)
-                    Text("30 d").accessibilityLabel(localized("30 days")).tag(30)
-                    Text(localized("All")).tag(0)
-                }.labelsHidden().pickerStyle(.segmented)
-                Spacer(minLength: 0)
-                if store.reading {
-                    ProgressView().controlSize(.small).frame(width: 23, height: 23)
-                        .accessibilityLabel(localized("Reading history"))
-                } else {
-                    Button(action: store.refresh) {
-                        Image(systemName: "arrow.clockwise").frame(width: 23, height: 23)
-                    }.buttonStyle(.plain).help(localized("Refresh now")).accessibilityLabel(localized("Refresh now"))
-                }
-                settings
-            }
+        VStack(spacing: 10) {
+            header
+            Picker(localized("Period"), selection: $store.days) {
+                Text(localized("Today")).tag(1)
+                Text("7 d").accessibilityLabel(localized("7 days")).tag(7)
+                Text("30 d").accessibilityLabel(localized("30 days")).tag(30)
+                Text(localized("All")).tag(0)
+            }.labelsHidden().pickerStyle(.segmented).fullWidthSegments()
             if let snapshot = store.snapshot, !snapshot.rows.isEmpty {
                 stats(snapshot)
             } else if store.reading {
-                Text(localized("Reading local history…")).foregroundStyle(.secondary).padding(.vertical, 16)
+                Text(localized("Reading local history…")).foregroundStyle(.secondary).card()
             } else if store.error == nil {
                 Text(localized("No local history yet. Tokenvakt will check again automatically."))
-                    .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true).card()
             }
             if let error = store.error {
                 Label(error, systemImage: "exclamationmark.triangle")
-                    .font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                    .font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true).card()
             }
-            Divider()
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    if let s = store.snapshot {
-                        Text(localized("Updated %@", s.time)).help(s.today + " · Stockholm")
-                    }
-                    Text(store.interval == 1 ? localized("Every minute") : localized("Every %d minutes", store.interval))
-                }.font(.caption).foregroundStyle(.secondary)
-                Spacer()
-                Button(localized("Open overview")) { store.openOverview?(nil) }
-                    .controlSize(.large).disabled(store.snapshot?.rows.isEmpty != false)
-            }
+            footer
         }
-        .padding(18).frame(width: 362)
-        .background(.regularMaterial)
+        .padding(12).frame(width: 340)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            store.login = SMAppService.mainApp.status
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 8) {
+            Text(localized("Token usage")).font(.headline)
+            Spacer()
+            if store.reading {
+                ProgressView().controlSize(.small).accessibilityLabel(localized("Reading history"))
+            }
+            Button(action: store.refresh) {
+                Label(localized("Refresh now"), systemImage: "arrow.clockwise")
+            }.keyboardShortcut("r").disabled(store.reading).help(localized("Refresh now"))
+            settings
+        }
+        .labelStyle(.iconOnly).glassButtons(.circle).padding(.leading, 4)
+    }
+
+    private var footer: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 3) {
+                if let s = store.snapshot {
+                    Text(localized("Updated %@", s.time)).help(s.today + " · Stockholm")
+                }
+                Text(store.interval == 1 ? localized("Every minute") : localized("Every %d minutes", store.interval))
+            }.font(.caption).foregroundStyle(.secondary)
+            Spacer()
+            Button(localized("Open overview")) { open(nil) }
+                .glassButtons(.capsule).disabled(store.snapshot?.rows.isEmpty != false)
+        }.padding(.leading, 4)
+    }
+
+    private func open(_ tool: Int?) {
+        dismiss()
+        store.openOverview?(tool)
     }
 
     @ViewBuilder private func stats(_ snapshot: Snapshot) -> some View {
@@ -220,41 +233,39 @@ struct Summary: View {
         let cost = items.reduce(0.0) { $0 + $1.cost }
         let missing = items.reduce(0) { $0 + $1.missing }
         VStack(alignment: .leading, spacing: 4) {
-            Text(localized("Token count")).foregroundStyle(.secondary)
-            Text(number(Double(count))).font(.system(size: 31, weight: .medium))
+            Text(number(Double(count))).font(.system(size: 28, weight: .semibold))
                 .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+                .accessibilityLabel(localized("%@ tokens", number(Double(count))))
             HStack(spacing: 5) {
                 Text(count > 0 && missing == count ? localized("Price unavailable") : "≈ " + currency(cost))
-                    .foregroundStyle(accent).fontWeight(.medium)
+                    .fontWeight(.semibold)
                 Text(localized("estimated API cost")).foregroundStyle(.secondary)
-            }.help(missing > 0 ? localized("No price for %@ tokens.", number(Double(missing))) : localized("Estimate based on API prices in USD."))
-        }
-        Divider()
-        VStack(spacing: 12) {
+            }.font(.callout)
+                .help(missing > 0 ? localized("No price for %@ tokens.", number(Double(missing))) : localized("Estimate based on API prices in USD."))
+        }.card()
+        VStack(alignment: .leading, spacing: 9) {
             ForEach(items) { item in
-                Button {
-                    store.openOverview?(item.id)
-                } label: {
-                    HStack(spacing: 9) {
-                        Text(item.name).frame(width: 83, alignment: .leading)
+                Button { open(item.id) } label: {
+                    HStack(spacing: 8) {
+                        Text(item.name).frame(width: 82, alignment: .leading)
                         GeometryReader { geo in
                             let share = Double(item.tokens) / Double(max(1, count))
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(.quaternary)
+                            Capsule().fill(.primary.opacity(0.2)).overlay(alignment: .leading) {
                                 Capsule().fill(accent).frame(width: geo.size.width * share)
                             }
-                        }.frame(height: 4).accessibilityHidden(true)
-                        Text(short(item.tokens)).monospacedDigit().frame(width: 69, alignment: .trailing)
+                        }.frame(height: 6).accessibilityHidden(true)
+                        Text(short(item.tokens)).frame(width: 52, alignment: .trailing)
                         Text(item.missing == item.tokens && item.tokens > 0 ? "—" : currency(item.cost))
-                            .foregroundStyle(.secondary).monospacedDigit().frame(width: 71, alignment: .trailing)
-                    }.contentShape(Rectangle())
-                }.buttonStyle(.plain).font(.system(size: 12.5)).help(localized("Show %@ in the overview", item.name))
+                            .foregroundStyle(.secondary).frame(width: 70, alignment: .trailing)
+                    }.lineLimit(1).minimumScaleFactor(0.8).contentShape(Rectangle())
+                }.buttonStyle(.plain).font(.callout).monospacedDigit()
+                    .help(localized("Show %@ in the overview", item.name))
                     .accessibilityLabel(localized("%@, %@ tokens, show in overview", item.name, number(Double(item.tokens))))
             }
-        }
-        if missing > 0 {
-            Text(localized("%@ unpriced tokens", number(Double(missing)))).font(.caption).foregroundStyle(.secondary)
-        }
+            if missing > 0 {
+                Text(localized("%@ unpriced tokens", number(Double(missing)))).font(.caption).foregroundStyle(.secondary)
+            }
+        }.card()
     }
 
     private var settings: some View {
@@ -275,70 +286,83 @@ struct Summary: View {
             Divider()
             Button(localized("Quit Tokenvakt")) { NSApp.terminate(nil) }.keyboardShortcut("q")
         } label: {
-            Image(systemName: "gearshape").frame(width: 23, height: 23)
-        }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            Label(localized("Settings"), systemImage: "gearshape")
+        }.menuStyle(.button).menuIndicator(.hidden).fixedSize()
             .accessibilityLabel(localized("Settings")).help(localized("Settings"))
     }
 }
 
-@main
-@MainActor
-final class Tokenvakt: NSObject, NSApplicationDelegate {
-    private let store = Store()
-    private let popover = NSPopover()
-    private let status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    private var dashboard: Dashboard?
-
-    static func main() {
-        signal(SIGPIPE, SIG_IGN)
-        let app = NSApplication.shared
-        let delegate = Tokenvakt()
-        app.delegate = delegate
-        app.setActivationPolicy(.accessory)
-        withExtendedLifetime(delegate) { app.run() }
+extension View {
+    /// Content sits on a plain fill. Liquid Glass belongs to the window and its controls.
+    func card() -> some View {
+        frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12).padding(.vertical, 10)
+            .background(.primary.opacity(0.07), in: .rect(cornerRadius: 14, style: .continuous))
     }
 
+    @ViewBuilder func fullWidthSegments() -> some View {
+        if #available(macOS 26, *) { buttonSizing(.flexible) } else { self }
+    }
+
+    @ViewBuilder func glassButtons(_ shape: ButtonBorderShape) -> some View {
+        if #available(macOS 26, *) {
+            buttonStyle(.glass).buttonBorderShape(shape)
+        } else {
+            buttonStyle(.bordered).buttonBorderShape(shape)
+        }
+    }
+}
+
+@main
+struct Tokenvakt: App {
+    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+
+    init() { signal(SIGPIPE, SIG_IGN) }
+
+    var body: some Scene {
+        MenuBarExtra {
+            Summary(store: delegate.store)
+        } label: {
+            MenuBarLabel(store: delegate.store)
+        }.menuBarExtraStyle(.window)
+    }
+}
+
+private struct MenuBarLabel: View {
+    @ObservedObject var store: Store
+    private static let owl: NSImage = {
+        let image = NSImage(named: "OwlTemplate") ?? NSImage()
+        image.isTemplate = true
+        return image
+    }()
+
+    var body: some View {
+        let count = short(store.snapshot?.summary(days: 1, rate: store.rate, hour: store.hour)
+            .reduce(0) { $0 + $1.tokens } ?? 0)
+        HStack {
+            Image(nsImage: Self.owl)
+            if store.showCount { Text(count) }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(localized("Tokenvakt · %@ tokens today", count) + (store.error.map { " · " + $0 } ?? ""))
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    let store = Store()
+    private var dashboard: Dashboard?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let button = status.button
-        let image = NSImage(named: "OwlTemplate")
-        image?.isTemplate = true
-        button?.image = image
-        button?.imagePosition = .imageLeading
-        button?.setAccessibilityLabel("Tokenvakt")
-        button?.toolTip = "Tokenvakt"
-        button?.target = self
-        button?.action = #selector(toggle)
-        popover.behavior = .transient
-        popover.contentViewController = NSHostingController(rootView: Summary(store: store))
-        store.updateIcon = { [weak self] in self?.updateStatus() }
         store.openOverview = { [weak self] tool in self?.showOverview(tool) }
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(refresh),
             name: NSWorkspace.didWakeNotification, object: nil)
-        installMenu()
         store.schedule()
         store.refresh()
     }
 
-    private func updateStatus() {
-        let count = store.snapshot?.summary(days: 1, rate: store.rate, hour: store.hour)
-            .reduce(0) { $0 + $1.tokens } ?? 0
-        status.button?.title = store.showCount ? " " + short(count) : ""
-        status.button?.toolTip = localized("Tokenvakt · %@ tokens today", short(count)) + (store.error.map { " · " + $0 } ?? "")
-    }
-
-    @objc private func toggle() {
-        if popover.isShown { popover.performClose(nil); return }
-        guard let button = status.button, let content = popover.contentViewController?.view else { return }
-        store.login = SMAppService.mainApp.status
-        // AppKit chooses an edge before SwiftUI's first layout pass.
-        // Give it the current panel size while the status item is still the anchor.
-        popover.contentSize = content.fittingSize
-        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-    }
-
     private func showOverview(_ tool: Int?) {
         guard store.snapshot != nil else { return }
-        popover.performClose(nil)
         if dashboard == nil { dashboard = Dashboard(store: store) }
         dashboard?.show(tool: tool, days: store.days)
     }
@@ -346,31 +370,7 @@ final class Tokenvakt: NSObject, NSApplicationDelegate {
     @objc private func refresh() { store.refresh() }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if let snapshot = store.snapshot, !snapshot.rows.isEmpty {
-            showOverview(nil)
-        } else if !popover.isShown {
-            toggle()
-        }
+        if store.snapshot?.rows.isEmpty == false { showOverview(nil) }
         return true
-    }
-
-    private func installMenu() {
-        let menu = NSMenu()
-        let application = NSMenu()
-        application.addItem(withTitle: localized("Show summary"), action: #selector(toggle), keyEquivalent: "1").target = self
-        application.addItem(withTitle: localized("Refresh now"), action: #selector(refresh), keyEquivalent: "r").target = self
-        application.addItem(.separator())
-        application.addItem(withTitle: localized("Quit Tokenvakt"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = application
-        let file = NSMenu(title: localized("File"))
-        file.addItem(withTitle: localized("Close window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = file
-        let edit = NSMenu(title: localized("Edit"))
-        for (name, action, key) in [(localized("Cut"), "cut:", "x"), (localized("Copy"), "copy:", "c"),
-                                     (localized("Paste"), "paste:", "v"), (localized("Select all"), "selectAll:", "a")] {
-            edit.addItem(withTitle: name, action: NSSelectorFromString(action), keyEquivalent: key)
-        }
-        menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
-        NSApp.mainMenu = menu
     }
 }

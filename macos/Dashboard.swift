@@ -101,7 +101,7 @@ private struct ActivityChart: View {
                             Text(item.label).foregroundStyle(.secondary).font(.caption)
                             Text(localized("%@ tokens", number(Double(item.totals.count)))).fontWeight(.semibold)
                             Text(item.totals.displayCost).monospacedDigit()
-                        }.padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
+                        }.padding(10).background(.regularMaterial, in: .rect(cornerRadius: 14, style: .continuous))
                     }
             }
         }
@@ -170,7 +170,7 @@ private struct Overview: View {
                 }
             } detail: {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
+                    VStack(alignment: .leading, spacing: 12) {
                         controls(query, snapshot)
                         if let error = store.error {
                             Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
@@ -183,20 +183,20 @@ private struct Overview: View {
                             metrics(query)
                             ActivityChart(query: query, today: snapshot.today, money: selection.money, accent: accent)
                                 .id("\(selection.tool)-\(query.from)-\(query.to)-\(selection.model ?? "")")
-                            Divider()
+                                .card()
                             ViewThatFits(in: .horizontal) {
-                                HStack(alignment: .top, spacing: 30) {
-                                    ranking(query).frame(minWidth: 420)
-                                    distribution(query).frame(minWidth: 325, maxWidth: 375)
+                                HStack(alignment: .top, spacing: 12) {
+                                    ranking(query).card().frame(minWidth: 440)
+                                    distribution(query).card().frame(minWidth: 340, maxWidth: 390)
                                 }
-                                VStack(alignment: .leading, spacing: 26) {
-                                    ranking(query)
-                                    distribution(query)
+                                VStack(alignment: .leading, spacing: 12) {
+                                    ranking(query).card()
+                                    distribution(query).card()
                                 }
                             }
                         }
                     }
-                    .padding(.horizontal, 28).padding(.vertical, 22)
+                    .padding(20)
                 }
                 .frame(minWidth: 500)
                 .navigationTitle(selection.tool == -1 ? localized("Overview") : snapshot.tools[selection.tool])
@@ -274,19 +274,19 @@ private struct Overview: View {
     }
 
     private func metrics(_ q: Query) -> some View {
-        HStack(spacing: 20) {
+        HStack(spacing: 12) {
             metric(localized("Total tokens"), number(Double(q.totals.count)))
             metric(localized("Estimated API cost"), q.totals.displayCost)
             metric(localized("Cache share"), percent(Double(q.totals.tokens[1]), Double(q.totals.count)))
-        }.padding(.bottom, 4)
+        }
     }
 
     private func metric(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
-            Text(value).font(.system(size: 30, weight: .medium, design: .rounded))
+            Text(value).font(.system(size: 28, weight: .semibold))
                 .monospacedDigit().lineLimit(1).minimumScaleFactor(0.55)
-        }.frame(maxWidth: .infinity, alignment: .leading)
+        }.card()
     }
 
     private func percent(_ value: Double, _ all: Double) -> String {
