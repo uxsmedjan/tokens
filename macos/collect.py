@@ -579,6 +579,21 @@ def wire(data):
     return out
 
 
+def call_day(db, steps, start):
+    """Date a call by its first step, or by the conversation if that fails."""
+    try:
+        idx = 0
+        for n, byte in enumerate(steps):
+            idx |= (byte & 127) << 7*n
+            if byte < 128:
+                break
+        blob = db.execute("SELECT metadata FROM steps WHERE idx=?", (idx,)).fetchone()[0]
+        return day(wire(wire(blob)[1])[1])
+    except (sqlite3.Error, KeyError, IndexError, ValueError, TypeError,
+            OSError, OverflowError):
+        return start
+
+
 def antigravity(report):
     seen = set()
     for folder in ("antigravity-cli", "antigravity", "antigravity-ide"):
@@ -588,9 +603,10 @@ def antigravity(report):
             try:
                 with database(path) as db:
                     blob = db.execute("SELECT data FROM trajectory_metadata_blob LIMIT 1").fetchone()[0]
-                    date = day(wire(wire(blob)[2])[1])
+                    start = day(wire(wire(blob)[2])[1])
                     for idx, data in db.execute("SELECT idx,data FROM gen_metadata"):
-                        meta = wire(wire(data)[1])
+                        call = wire(data)
+                        meta = wire(call[1])
                         usage = wire(meta.get(4, b""))
                         if not usage:
                             continue
@@ -603,7 +619,7 @@ def antigravity(report):
                             continue
                         model = meta.get(19, b"").decode("ascii", "ignore")
                         counts = [usage.get(k, 0) for k in (2, 5, 4)] + [out, think]
-                        report.add(date, 3, model, counts)
+                        report.add(call_day(db, call.get(2), start), 3, model, counts)
                         seen.add(key)
             except (sqlite3.Error, KeyError, IndexError, ValueError, TypeError,
                     AttributeError, OSError, OverflowError):

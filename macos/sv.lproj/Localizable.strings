@@ -50,7 +50,7 @@
 "Local" = "Lokal";
 "Local history" = "Lokal historik";
 "Local models" = "Lokala modeller";
-"Local profiles share a total per tool. Dates use Stockholm time. Antigravity's log format is unofficial. Its usage appears on the day the conversation started." = "Jag grupperar lokala profiler per verktyg och använder Stockholmstid. Antigravity saknar ett offentligt loggformat. Jag använder samtalets startdag.";
+"Local profiles share a total per tool. Dates use Stockholm time. Antigravity's log format is unofficial." = "Jag grupperar lokala profiler per verktyg och använder Stockholmstid. Antigravity saknar ett offentligt loggformat.";
 "Model" = "Modell";
 "Model name missing" = "Modellnamn saknas";
 "Model not in price list" = "Modell utanför prislistan";

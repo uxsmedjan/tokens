@@ -191,6 +191,49 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(logged), 5)
         self.assertEqual(sum(sum(r["usd"]) for r in logged), 1.25)
 
+    def antigravity(self, started, steps, calls):
+        folder = self.home / ".gemini/antigravity/conversations"
+        folder.mkdir(parents=True)
+        db = sqlite3.connect(folder / "example.db")
+        self.addCleanup(db.close)
+        with db:
+            db.execute("CREATE TABLE trajectory_metadata_blob (data)")
+            db.execute("CREATE TABLE steps (idx, metadata)")
+            db.execute("CREATE TABLE gen_metadata (idx, data)")
+            db.execute("INSERT INTO trajectory_metadata_blob VALUES (?)", (pb({2: pb({1: started})}),))
+            db.executemany("INSERT INTO steps VALUES (?, ?)", steps.items())
+            for index, (step, inputs) in enumerate(calls):
+                usage = pb({2: inputs, 3: 10, 10: 10, 11: b"call-%d" % index})
+                row = {1: pb({4: usage, 19: b"gemini-4-neon"})}
+                if step is not None:
+                    row[2] = varint(step) + varint(step + 1)
+                db.execute("INSERT INTO gen_metadata VALUES (?, ?)", (index, pb(row)))
+
+    def test_antigravity_calls_count_on_their_own_day(self):
+        started = 1796943600  # 2026-12-11 00:00 in Stockholm
+        dated = {step: pb({1: pb({1: started + days * 86400})})
+                 for step, days in ((1, 0), (127, 1), (300, 2))}
+        self.antigravity(started, dated | {400: b"\xff", 500: None},
+                         [(1, 100), (127, 200), (300, 400), (None, 1), (400, 2), (500, 3), (600, 4)])
+        report = collect.collect()
+        self.assertEqual({r["date"]: r["tokens"][0] for r in report["rows"]},
+                         {"2026-12-11": 110, "2026-12-12": 200, "2026-12-13": 400})
+        self.assertEqual(report["skipped"][3], 0)
+
+
+def varint(value):
+    out = bytearray()
+    while value > 127:
+        out.append(value & 127 | 128)
+        value >>= 7
+    return bytes([*out, value])
+
+
+def pb(fields):
+    """Encode one protobuf level from integers and bytes."""
+    return b"".join(varint(k << 3) + varint(v) if isinstance(v, int)
+                    else varint(k << 3 | 2) + varint(len(v)) + v for k, v in fields.items())
+
 
 def stamp(second):
     return f"2026-12-11T00:00:{second:02d}Z"
