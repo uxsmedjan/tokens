@@ -90,8 +90,8 @@ When no price is available, the app still counts the tokens and lists the
 gap under **Unpriced usage**. Unknown prices have an empty CSV cost field.
 
 Dates use Stockholm time. Antigravity's local metadata format is unofficial.
-Its usage appears on the conversation's start date. Log formats and model
-prices change. See [sources and notices](THIRD_PARTY_NOTICES.md).
+Calls without a dated step count on the conversation's start date. Log formats
+and model prices change. See [sources and notices](THIRD_PARTY_NOTICES.md).
 
 ## Development
 

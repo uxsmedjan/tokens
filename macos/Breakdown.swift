@@ -201,7 +201,7 @@ struct PriceSheet: View {
                             Text(localized("The app excludes %@ Codex tokens with no input or output breakdown.", number(Double(n))))
                         }
                     }
-                    Text(localized("Local profiles share a total per tool. Dates use Stockholm time. Antigravity's log format is unofficial. Its usage appears on the day the conversation started."))
+                    Text(localized("Local profiles share a total per tool. Dates use Stockholm time. Antigravity's log format is unofficial."))
                     Text(localized("Codex Auto Review, local models and recognized free models have no API fee. When OpenCode reports only a cost, the app lists it as unallocated."))
                 }
                 Section(localized("Pricing sources")) {
